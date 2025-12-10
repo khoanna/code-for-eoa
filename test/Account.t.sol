@@ -39,7 +39,7 @@ contract SmartAccount7702Test is Test {
         vm.prank(ACCOUNT);
 
         vm.expectRevert("Owner must be this delegated EOA");
-        account.initialize(user); 
+        account.initialize(user);
     }
 
     function testInitializeTwiceReverts() public {
@@ -89,11 +89,7 @@ contract SmartAccount7702Test is Test {
         bytes memory data = abi.encodeWithSelector(helper.increment.selector);
 
         SmartAccount7702.Call[] memory calls = new SmartAccount7702.Call[](1);
-        calls[0] = SmartAccount7702.Call({
-            to: address(helper),
-            value: 0,
-            data: data
-        });
+        calls[0] = SmartAccount7702.Call({to: address(helper), value: 0, data: data});
 
         vm.prank(ACCOUNT);
         account.execute(calls);
